@@ -19,6 +19,7 @@
 					<li>Click and drag to move camera</li>
 					<li>Scroll to zoom</li>
 				</ul>
+				<button id="menu-new-game" type="button">New game</button>
 			</div>
 
 			<div id="visual-board"></div>
@@ -30,21 +31,23 @@
 			>
 				<form id="game-setup-form">
 					<h2 id="setup-title">New Game</h2>
-					<label for="game-depth">Game depth</label>
-					<input
-						id="game-depth"
-						name="depth"
-						type="number"
-						min="1"
-						step="1"
-						value="3"
-						required
-					/>
+					<div class="depth-field">
+						<label for="game-depth">Game depth</label>
+						<input
+							id="game-depth"
+							name="depth"
+							type="number"
+							min="1"
+							step="1"
+							value="3"
+							required
+						/>
+					</div>
 					<p id="game-depth-warning" role="status" hidden>
 						Levels 4 and above can have performance and visual issues. I'm
 						working on optimizations.
-						<button type="submit">Start game</button>
 					</p>
+					<button type="submit">Start game</button>
 				</form>
 			</section>
 

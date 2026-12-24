@@ -2,6 +2,8 @@
 
 A browser-based recursive tic-tac-toe game supporting standard tic-tac-toe, ultimate tic-tac-toe, and deeper board levels.
 
+- Available online at [https://crw405.github.io/uttt/](https://crw405.github.io/uttt/)
+
 ## Features
 
 - Generates nested 3×3 boards from a user-selected game depth.
@@ -20,3 +22,4 @@ python3 -m http.server
 ```
 
 Then open `http://localhost:8000/`.
+

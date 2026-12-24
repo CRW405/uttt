@@ -23,6 +23,7 @@ const gameOverScreen = document.getElementById("game-over-screen");
 const gameOverMessage = document.getElementById("game-over-message");
 const playAgainButton = document.getElementById("play-again");
 const newGameButton = document.getElementById("new-game");
+const menuNewGameButton = document.getElementById("menu-new-game");
 
 setupForm.addEventListener("submit", (event) => {
 	event.preventDefault();
@@ -50,6 +51,10 @@ newGameButton.addEventListener("click", () => {
 	show_setup();
 });
 
+menuNewGameButton.addEventListener("click", () => {
+	show_setup();
+});
+
 function start_game(depth) {
 	n = depth;
 	player = 1;
@@ -70,6 +75,7 @@ function show_setup() {
 	setupScreen.hidden = false;
 	container.hidden = true;
 	status.textContent = "";
+	set_player_theme(0);
 	update_depth_warning();
 	depthInput.focus();
 }
@@ -243,10 +249,12 @@ function update_game_status() {
 	const root_mark = game.mark;
 	if (root_mark === 0) {
 		status.textContent = `Player ${player === 1 ? "X" : "O"}'s turn`;
+		set_player_theme(player);
 		return;
 	}
 
 	game_over = true;
+	set_player_theme(root_mark === "draw" ? 0 : root_mark);
 	const message =
 		root_mark === "draw"
 			? "Game ended in a draw"
@@ -255,6 +263,15 @@ function update_game_status() {
 	container.classList.add("game-over");
 	gameOverMessage.textContent = message;
 	gameOverScreen.hidden = false;
+}
+
+function set_player_theme(mark) {
+	document.body.classList.toggle("player-x", mark === 1);
+	document.body.classList.toggle("player-o", mark === -1);
+	document.body.classList.toggle("player-draw", mark === 0);
+	document
+		.querySelector(".game-header")
+		?.classList.toggle("player-o", mark === -1);
 }
 
 show_setup();
